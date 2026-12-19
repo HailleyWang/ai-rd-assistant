@@ -2,7 +2,7 @@
 
 市场与机会分析报告 · 2026 年 12 月
 
-实习时，我负责的算法里有一个函数。它只占整个算法的一小部分，实现起来却挺复杂。恰好同事已经做过这部分工作，我可以直接复用这段代码，省去了自己从头写这个函数的工夫。
+实习时，我负责的算法里有一个函数。它只占整个算法的一小部分，实现起来却挺复杂。恰好同事已经做过这部分工作，我可以直接复用这段代码。
 
 这件事让我想到，如果我事先不知道同事做过类似的工作，只知道自己要实现什么功能，能不能也找到这段代码？这是我想做 AI 研发协作助手的起点。
 
@@ -19,9 +19,11 @@
 
 数据来源为 IDC 发布的 [中国腕戴设备市场报告](https://www.idc.com/resource-center/blog/2025%E5%B9%B4%E4%B8%AD%E5%9B%BD%E8%85%95%E6%88%B4%E8%AE%BE%E5%A4%87%E5%B8%82%E5%9C%BA%E5%90%8C%E6%AF%94%E5%A2%9E%E9%95%BF20-8%EF%BC%8C%E4%BF%83%E9%94%80%E8%A1%A5%E8%B4%B4%E5%AF%B9%E5%B8%82%E5%9C%BA/)和[中国智能眼镜市场报告](https://www.idc.com/resource-center/blog/2025%E5%B9%B4%E4%B8%AD%E5%9B%BD%E6%99%BA%E8%83%BD%E7%9C%BC%E9%95%9C%E5%B8%82%E5%9C%BA%E5%90%8C%E6%AF%94%E5%A2%9E%E9%95%BF87-1%EF%BC%8C%E8%A1%8C%E4%B8%9A%E4%BB%8E%E7%A1%AC%E4%BB%B6%E9%93%BA%E9%99%88/)。IDC 将 AR 和 VR 合并统计，表中的 73.4 万台包含两类产品。
 
-2025 年，国内智能眼镜的出货量约为腕戴设备的三十分之一，增速更快。其中约七成是音频及音频拍摄眼镜。我选择 AR 眼镜作为案例，主要考虑到它把光学、电子、算法和结构设计集中在一副眼镜中，一项规格的调整可能需要多个团队共同评估。
+![图 1　智能眼镜分品类出货增速](figures/market.svg)
 
-这次调研面向研发这些设备的团队。硬件出货量能反映终端市场的变化，研发协作助手的市场规模还取决于有多少团队需要这类工具，以及它们愿意为此投入多少预算。
+2025 年，国内智能眼镜的出货量约为腕戴设备的三十分之一，增速更快。用音频及音频拍摄眼镜的出货量 172.6 万台除以总量 246 万台，得到占比约 70.2%。图 1 采用 IDC 公布的同比增速，这一品类增速比 AR/VR 高 85.5 个百分点。我选择 AR 眼镜作为案例，主要考虑到它把光学、电子、算法和结构设计集中在一副眼镜中，一项规格的调整可能需要多个团队共同评估。
+
+硬件出货量能反映终端市场的变化，研发协作助手的市场规模还取决于有多少团队需要这类工具，以及它们愿意为此投入多少预算。
 
 ## 二、研发团队如何复用已有成果
 
@@ -41,38 +43,76 @@
 
 这时，算法工程师可以先核对函数是否限制了输入尺寸。硬件工程师需要确认缓存和带宽是否足够，测试工程师则要补测 4K 下的时延和温升。原有代码可以作为起点，旧测试结果能否沿用，还要看测试条件有没有变化。
 
-## 三、竞品分析
+## 三、竞品功能与商业分析
 
-我按研发过程中查代码、找资料、跟进任务和管理工程变更这几类工作选择了对比产品。其中，代码搜索工具直接用于查找已有实现，项目协作平台提供任务和决策背景，产品生命周期管理系统（PLM）则记录零件及其变更。
+我试用了豆包工作与飞书结合的轻量功能。飞书项目、GitHub、Atlassian、Siemens 和 PTC 的功能及案例来自产品文档、客户案例和企业披露。
 
-我实际试用的是豆包工作与飞书结合的轻量功能，其他产品依据官方资料和客户案例整理。
+### 1. 各家产品能做什么
 
-|产品|主要功能|在硬件研发中的应用|
+![图 2　六组研发协作工具的功能模块](figures/modules.png)
+
+图 2 每行列出一组产品和三个常用功能。GitHub 的代码搜索和 Copilot 分属不同功能，图中也把传统项目管理和 AI 辅助放在同一工作流程里展示。
+
+|研发任务|产品功能与使用方式|
+|---|---|
+|复用已有代码|[GitHub Code Search](https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax) 可按关键词、仓库、路径和语言查找实现。Copilot 可辅助审查代码。|
+|整理团队知识|飞书文档可以按主题建知识库。我的试用中，项目看板能按负责人分组，周报能按项目汇总。试用空间当时没有知识库内容，未测试 AI 回答的准确性。|
+|组织研发评审|[飞书项目 IPD](https://project.feishu.cn/home/ipd) 将需求、研发阶段、评审和交付物关联起来，项目负责人可以追踪审批进度。|
+|查找历史决策|[Atlassian](https://www.atlassian.com/zh/software/rovo/guides/end-user-guide/how-to-use-rovo) 用 Jira 跟踪任务，Confluence 保存技术文档，Rovo 在已连接的应用中检索、回答问题和执行任务。|
+|评估零件变更|[Siemens Teamcenter](https://www.siemens.com/en-us/products/teamcenter/teamcenter-ai/) 按物料清单查找受影响的零件和配置，支持发起工程变更。|
+|复用已有零件|[PTC Windchill](https://www.ptc.com/en/products/windchill/windchill-ai) 按几何形状识别相似零件，供设计人员比较和合并重复项。|
+
+### 2. 企业在哪些环节使用这些工具
+
+|产品与应用领域|使用案例|企业披露的效果|
 |---|---|---|
-|[GitHub Code Search](https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax)|按关键词检索代码，可限定仓库、编程语言和文件路径|查找已有函数及调用示例，查看具体实现|
-|豆包工作与飞书轻量功能|项目看板、成员、周报、任务甘特图和文档空间|按负责人查看项目和关联任务，按周汇总各成员的进展|
-|[飞书项目 IPD](https://project.feishu.cn/home/ipd)|将需求、阶段评审和任务纳入集成产品开发流程|按研发阶段跟踪交付物、审批状态和延期风险|
-|[Jira、Confluence 与 Rovo](https://www.atlassian.com/zh/software/rovo/guides/end-user-guide/how-to-use-rovo)|Jira 管理任务和缺陷，Confluence 保存技术文档，Rovo 提供跨应用检索、问答和智能代理|从任务和方案中查找相关决策，汇总尚未解决的问题|
-|[Siemens Teamcenter](https://www.siemens.com/en-us/products/teamcenter/teamcenter-ai/)|根据物料清单分析零件替换的影响，支持工程变更审批|更换零件时，识别受影响的产品配置并发起变更流程|
-|[PTC Windchill](https://www.ptc.com/en/products/windchill/windchill-ai)|按几何形状查找相似零件，比较差异并管理零件合并流程|在设计阶段查找可以复用的零件，减少重复建件|
+|GitHub Copilot · 软件研发|[Trimble](https://github.com/customer-stories/trimble) 在开发团队推广代码助手及自动审查|2,000 多名开发者中约 90% 使用 Copilot，所有合并请求均先由 Copilot 审查。这个比例反映使用范围，未衡量代码质量。|
+|飞书多维表格 · 装备制造|[易天股份](https://base.feishu.cn/academy/user-cases/yitian) 用五张表管理项目，车间员工扫码记录在不同机台上的工作时间|按员工和机台自动汇总工时，减少人工核算。该案例展示的是多维表格。|
+|飞书项目 · 汽车与消费电子|[上汽集团](https://project.feishu.cn/home/customer/saicmotor) 用 AI 计划员安排控制器开发任务。[SKG](https://project.feishu.cn/home/customers/skg) 将变更审批搬到线上|上汽披露的单次排期耗时见图 3。SKG 披露项目延期率较此前下降超过 20%，同期也调整了管理流程。|
+|Rovo · 企业采购|[Atlassian 采购团队](https://www.atlassian.com/blog/jira-service-management/how-atlassian-procurement-uses-jira-service-management-and-rovo) 用智能代理查找同一供应商的历史工单、谈判记录和例外条款|团队估算每年可节省约 250 小时的历史合同核查时间。这是厂商内部使用案例。|
+|Teamcenter · 电子设备制造|[TMD Technologies](https://resources.sw.siemens.com/en-GB/case-study-tmd-technologies/) 把产品数据和装配信息提供给生产现场|企业称在开始推进流程自动化后，装配用时减少 40%。|
+|Windchill · 发动机制造|[KOEL](https://www.ptc.com/en/case-studies/KOEL) 连接设计、制造和服务物料清单，改进样件生产流程|企业披露由生产环节引发的工程变更减少 73%。该结果包含工艺和流程调整的影响。|
 
-### 飞书试用与企业案例
+![图 3　上汽控制器开发排期用时](figures/scheduling.svg)
 
-试用时，我在项目看板里按负责人查看任务，再切到周报，按项目查看成员提交的进展。模板中有个项目标记为“已完成”，但两项关联任务的完成率显示为 0%。仅凭模板里的示例数据，无法判断两个字段为何不一致。界面上还有 AI Notes 和 Ask AI 入口，这次没有测试跨文档问答。
+上汽的做法有个前提。团队事先录入任务关系和排期规则，项目负责人再输入关键节点日期。图中将原文的 1–2 小时换算成 60–120 分钟，保留区间的两个端点。按约 5 分钟计算，一次排期可少用约 55–115 分钟。这里统计的是生成计划的时间，未计入前期整理规则的工时。
 
-飞书项目的企业案例涉及更完整的研发流程。[SKG](https://project.feishu.cn/home/customers/skg) 将项目变更纳入线上审批，配置了 30 多个自动化流程和 350 多条项目变更审批流程。[上汽集团](https://project.feishu.cn/home/customer/saicmotor) 在控制器开发中，根据预设规则和关键节点生成计划，识别关键路径和延期风险。
+### 3. 公开成交记录
 
-### 人工协作与软件费用
+我在采购方公告和政府合同平台检索产品名称，核对采购项目、日期、金额和服务范围。下表保留合同原币种，未按人数折算。
 
-知道谁做过类似工作时，直接问同事就能了解当时的设计思路。团队也可以在共享文档里维护常用函数、适用版本和联系人。代码更新或人员调整后，需要同步修改这份记录。
+|产品|采购方与时间|公开金额|合同范围|
+|---|---|---|---|
+|飞书|[光大控股管理服务有限公司](https://www.everbright.com/cn/news/%E5%85%89%E5%A4%A7%E6%8E%A7%E8%82%A1%E4%BC%81%E4%B8%9A%E5%86%85%E9%83%A8%E9%80%9A%E8%AE%AF%E5%92%8C%E5%8A%9E%E5%85%AC%E5%8D%8F%E5%90%8C%E8%BD%AF%E4%BB%B6%E7%BB%AD%E7%BA%A6%E7%BB%93%E6%9E%9C%E5%85%AC%E5%91%8A)，2026 年 12 月公告|447,612.60 元|企业内部通讯和办公协同软件续约一年|
+|GitHub|[格拉斯哥大学](https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=SEP539755)，2025 年 9 月授标|80,000 英镑，未含增值税|GitHub 软件许可|
+|Jira 与 Confluence|[英国政府采购合同 C305785](https://www.contractsfinder.service.gov.uk/Notice/Attachment/2e232a93-ea90-4c8a-a306-8af76156da8c#page=2)，2024 年 9 月至 2026 年 9 月|148,868.92 英镑|云端许可、托管和支持服务|
 
-以 20 人使用一年为例，按[飞书办公套件](https://www.feishu.cn/pricing)公开单价折算，商业标准版为 12,000 元，商业专业版为 19,200 元。[Jira Standard](https://www.atlassian.com/software/jira/pricing) 和 [Confluence Standard](https://www.atlassian.com/software/confluence/pricing) 按月价合计折算约 3,422 美元。以上仅为订阅费，各方案包含的功能不同。飞书项目行业方案、Teamcenter X 和 Windchill+ 未取得同等配置的报价。
+三份合同均未单列 AI 功能的价格。飞书项目、Teamcenter 和 Windchill 在上表案例中的实际成交金额未查到，不能从案例效果推算合同金额。
+
+### 4. 收费方式、经营表现和使用热度
+
+我用公开的用户数、使用次数变化和客户部署规模观察产品热度。不同厂商统计的对象不同，以下按产品分别说明。
+
+|产品|收费方式与经营表现|使用情况|
+|---|---|---|
+|GitHub Copilot|[Business 版](https://docs.github.com/en/copilot/get-started/plans) 每席位每月 19 美元，含一定额度的 AI 用量。按 20 人计算，基础费用每年 4,560 美元。|[微软 2026 财年年报](https://www.microsoft.com/investor/reports/ar26/index.html) 披露 Copilot 用户达 5,000 万，口径为 GitHub Copilot 用户总量，未限定付费用户。|
+|飞书办公套件及豆包工作|[飞书办公套件](https://www.feishu.cn/pricing) 按版本和人数收费，商业标准版每人每月 50 元，20 人一年 12,000 元。[媒体报道](https://finance.sina.com.cn/roll/2026-07-20/doc-iniimqsk8222438.shtml) 称飞书 2025 年年度经常性收入（ARR）超过 30 亿元。|ARR 反映订阅业务规模。未查到豆包工作与飞书结合的轻量功能单独的活跃人数。|
+|飞书项目|行业配置和 AI 权益需[单独询价](https://project.feishu.cn/home/contact)，办公套件价格不能直接套用。|SKG 案例披露同时运行超过 110 个项目，配置了 350 多条变更审批流程，反映这家客户的使用深度。|
+|Atlassian|[Jira](https://www.atlassian.com/software/jira/pricing) 与 [Confluence](https://www.atlassian.com/software/confluence/pricing) Standard 均含 Rovo 权益。[2026 财年](https://www.sec.gov/Archives/edgar/data/1650372/000165037226000031/ex991q4fy26.htm)公司营收 65.72 亿美元，按美国会计准则计算的营业利润为 1,000 万美元。|[2026 财年第四季度股东信](https://www.atlassian.com/blog/announcements/shareholder-letter-q4fy26) 显示，Rovo 辅助完成的操作次数环比增长超过 50%。|
+|Siemens Teamcenter|[Teamcenter X](https://www.siemens.com/en-us/products/teamcenter/teamcenter-x-cloud-plm/teamcenter-x-plans-and-pricing/) 按功能分档。[西门子年报](https://assets.new.siemens.com/siemens/assets/api/uuid%3Ad1612b6e-ad6f-4d5c-b047-0799da13cd05/siemens-annual-report-2026.pdf#page=79) 披露数字化工业部门的软件业务收入从 2025 财年的 61.74 亿欧元增至 2026 财年的 72.11 亿欧元。|上述收入覆盖多款软件。此次未查到 Teamcenter AI 单独的活跃用户数。|
+|PTC Windchill|[Windchill+](https://www.ptc.com/en/products/windchill-plus/windchill-plus-packages) 按软件套餐授权。[PTC 2026 财报](https://investor.ptc.com/resources/news/news-details/2026/PTC-ANNOUNCES-FOURTH-FISCAL-QUARTER-AND-FULL-FISCAL-YEAR-2026-RESULTS/default.aspx) 显示公司全年营收 27.33 亿美元，营业利润率为 33%。|KOEL 案例显示产品已用于设计、制造和服务部门。未查到 Windchill AI 单独的活跃用户数。|
+
+公开资料里，厂商通常披露公司或部门的经营结果。上表的营收、订阅规模和营业利润分别保留了原始统计范围，没有一家能据此算出表中单个 AI 功能的利润率。
+
+对我的选题来说，最接近的两种做法是 GitHub 按代码线索查找实现，以及 Rovo 从过往工单里找回处理记录。前者适合已经知道部分关键词的工程师，后者可以补充当时为什么这样处理。两种信息合起来，才方便判断一段旧代码能不能用到新项目。
 
 ## 四、我的背景与项目切入条件
 
 我学的是信息工程，参加过光电方向的大学生创新项目，也在芯片行业实习过。实习时能直接用上同事写好的函数，让我对研发协作里一个很具体的问题产生了兴趣。一个工程师已经解决的问题，怎样才能让下一个碰到它的人也用上这份成果？
 
-实习期间，带教还安排过一次通信信道的技术分享。为了让不同专业背景的同事都听懂，实习生反复修改了 PPT。这也影响了我对产品的设想。找到一段代码后，算法同事可能想看调用示例，测试同事则更关心哪些条件已经验证过。
+实习期间，带教还安排过一次通信信道的技术分享。为了让不同专业背景的同事都听懂，实习生反复修改了 PPT。准备这次分享花了不少心思，我觉得这份材料在会后也值得留下来，供其他同事查阅。
+
+这也是我想做团队知识库的原因。比如，把这次分享的 PPT 和调研时参考的资料按“通信信道”这个主题归档。以后有新同事接触相关工作，就可以先看当时整理好的讲解，遇到不懂的地方再提问，由助手给出解释并标明对应的幻灯片页码或资料出处。
 
 第一版可以用公开代码和自己编写的测试用例做实验。我会准备几组功能相近、输入限制不同的函数，让有硬件项目经验的同学只看任务描述，尝试找出可以复用的实现。这样既能观察他们怎么搜，也能核对助手给出的理由是否准确。
 
@@ -81,6 +121,8 @@
 ## 五、产品机会与价值主张
 
 我想做一款面向智能硬件研发团队的 AI 协作助手，让算法工程师在接到新任务时，用自己的话描述要实现的功能，就能查到团队已有的代码、适用条件和相关同事，减少反复换关键词搜索和逐人打听的时间。
+
+团队知识库则用来保存项目分享、调研资料和常见问题。工程师找到代码后，还可以从关联的技术说明里查到当时的设计考虑。
 
 比如在前面的 AR 眼镜案例中，工程师可以直接问：“之前哪个项目做过图像缩放？摄像头换成 4K 后，原来的函数还能用吗？”
 
